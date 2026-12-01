@@ -54,9 +54,20 @@ set(SDL2TTF_SAMPLES OFF CACHE BOOL "" FORCE)
 # 否则非 MSVC 工具链会去找系统 freetype 开发包导致 FREETYPE_INCLUDE_DIRS 缺失
 set(SDL2TTF_VENDORED ON CACHE BOOL "" FORCE)
 
+set(SDL2MIXER_INSTALL OFF CACHE BOOL "" FORCE)
+set(SDL2MIXER_SAMPLES OFF CACHE BOOL "" FORCE)
+set(SDL2MIXER_VENDORED OFF CACHE BOOL "" FORCE)          # 不依赖 external/ 子模块
+set(SDL2MIXER_MOD OFF CACHE BOOL "" FORCE)               # MOD 需要 libxmp
+set(SDL2MIXER_OPUS OFF CACHE BOOL "" FORCE)              # OPUS 需要 opusfile
+set(SDL2MIXER_WAVPACK OFF CACHE BOOL "" FORCE)           # WAVPACK 需要外部库
+set(SDL2MIXER_MIDI_FLUIDSYNTH OFF CACHE BOOL "" FORCE)   # 改用 Windows 原生 MIDI
+
 add_subdirectory(${PROJECT_SOURCE_DIR}/Thirdparty/SDL2/SDL-release-2.32.6 EXCLUDE_FROM_ALL)
 add_subdirectory(${PROJECT_SOURCE_DIR}/Thirdparty/SDL2/SDL_image-release-2.8.0 EXCLUDE_FROM_ALL)
 add_subdirectory(${PROJECT_SOURCE_DIR}/Thirdparty/SDL2/SDL_ttf-release-2.20.0 EXCLUDE_FROM_ALL)
+# SDL2_mixer 必须放在 SDL-release 之后：它靠 SDL2::SDL2 target 判断用哪个 SDL2，
+# 提前 add 会退化成 find_package(PrivateSDL2) 去找系统装的 SDL2 开发包
+add_subdirectory(${PROJECT_SOURCE_DIR}/Thirdparty/SDL2/SDL_mixer-release-2.8.2 EXCLUDE_FROM_ALL)
 add_subdirectory(${PROJECT_SOURCE_DIR}/Thirdparty/ImFileDialog EXCLUDE_FROM_ALL)
 add_subdirectory(${PROJECT_SOURCE_DIR}/Thirdparty/fltk-1.4.5 EXCLUDE_FROM_ALL)
 # =================== link SDL2, SDL2_image and raylib ===================

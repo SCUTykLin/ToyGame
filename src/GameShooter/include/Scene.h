@@ -1,0 +1,8 @@
+//
+// Created by Administrator on 2026/12/1.
+//
+
+#ifndef TOYPROJECTS_GAMESHOOTER_SCENE_H
+#define TOYPROJECTS_GAMESHOOTER_SCENE_H
+
+#endif //TOYPROJECTS_GAMESHOOTER_SCENE_H
